@@ -3,120 +3,104 @@
 function setupGui() {
 
 	// interface
-	let gui = new UIL.Gui({
+	let gui = new UIL.Gui( {
 		css: 'left:20px; top:20px;',
 		background: '#000',
 		w: 250
 	} );
 
 	gui.add( 'title', { name: 'LegalPad'} );
-	gui.add( 'empty', { h:10 })
+	gui.add( 'empty', { h:10 } );
 
 	// the page settings
-	let pageGroup = gui.add( 'group', { name:'Page', h:30, color:page.backgroundColour })
-	pageGroup.add( 'list', { name:'Page Size', value:page.paperSize, list:Object.keys( page.paperSizes ), w:200, callback:ChangePaperSize});
-	pageGroup.add( 'color', { name:'Page Colour', ctype:'html', value:page.GetPageColourAsArray(), callback:ChangePaperColour });
-	pageGroup.add( 'slide', { name:'Scale', value:page.ratio, min:.2, max:5, step:0.1, callback:ChangeScale } );
-	pageGroup.add( 'list', { name:'Layout', value:page.layout, list:Object.keys( page.layouts ), w:200, callback:ChangeLayout});
-	pageGroup.add( 'empty', { h:10 })
+	let pageGroup = gui.add( 'group', { name:'Page', h:30, color:aLegalPad.pageSettings.backgroundColour } );
+	pageGroup.add( 'list', { name:'Page Size', value:aLegalPad.paperSize, list:Object.keys( aLegalPad.paperSizes ), w:200, callback:changePaperSize});
+	pageGroup.add( 'color', { name:'Page Colour', ctype:'html', value:aLegalPad.getPageColourAsArray(), callback:changePaperColour } );
+	pageGroup.add( 'slide', { name:'Scale', value:aLegalPad.pageSettings.ratio, min:.2, max:5, step:0.1, callback:changeScale } );
+	pageGroup.add( 'list', { name:'Layout', value:aLegalPad.layout, list:Object.keys( aLegalPad.layouts ), w:200, callback:changeLayout});
+	pageGroup.add( 'empty', { h:10 } );
 
 	// margin group
-	let marginGroup = gui.add( 'group', { name:'Margins', h:30, color:page.marginColour })
-	marginGroup.add( 'slide', { name:'Top Margin', value:page.topMargin, min:0, max:100, step:1, callback:ChangeTopMargin } );
-	marginGroup.add( 'empty', { h:5 })
-	marginGroup.add( 'slide', { name:'Margin Weight', value:page.marginWeight, min:0.1, max:2, step:0.1, callback:ChangeMarginWeight } );
-	marginGroup.add( 'slide', { name:'Left Margin', value:page.leftMargin, min:0, max:100, step:1, callback:ChangeLeftMargin } );
-	marginGroup.add( 'color', { name:'Margin Colour', ctype:'html', value:page.GetMarginColourAsArray(), callback:ChangeMarginColour });
-	marginGroup.add( 'empty', { h:10 })
+	let marginGroup = gui.add( 'group', { name:'Margins', h:30, color:aLegalPad.pageSettings.marginColour } );
+	marginGroup.add( 'slide', { name:'Top Margin', value:aLegalPad.pageSettings.topMargin, min:0, max:100, step:1, callback:changeTopMargin } );
+	marginGroup.add( 'empty', { h:5 } );
+	marginGroup.add( 'slide', { name:'Margin Weight', value:aLegalPad.pageSettings.marginWeight, min:0.1, max:2, step:0.1, callback:changeMarginWeight } );
+	marginGroup.add( 'slide', { name:'Left Margin', value:aLegalPad.pageSettings.leftMargin, min:0, max:100, step:1, callback:changeLeftMargin } );
+	marginGroup.add( 'color', { name:'Margin Colour', ctype:'html', value:aLegalPad.getMarginColourAsArray(), callback:changeMarginColour } );
+	marginGroup.add( 'empty', { h:10 } );
 
 	// line group
-	let lineGroup = gui.add( 'group', { name:'Line', h:30, color:page.lineColour })
-	lineGroup.add( 'slide', { name:'Line Weight', value:page.lineWeight, min:0.1, max:2, step:0.1, callback:ChangeLineWeight } );
-	lineGroup.add( 'slide', { name:'Line Height', value:page.lineHeight, min:5, max:50, step:1, callback:ChangeLineHeight } );
-	lineGroup.add( 'color', { name:'Line Colour', ctype:'html', value:page.GetLineColourAsArray(), callback:ChangeLineColour });
-	lineGroup.add( 'empty', { h:10 })
+	let lineGroup = gui.add( 'group', { name:'Line', h:30, color:aLegalPad.pageSettings.lineColour } );
+	lineGroup.add( 'slide', { name:'Line Weight', value:aLegalPad.pageSettings.lineWeight, min:0.1, max:2, step:0.1, callback:changeLineWeight } );
+	lineGroup.add( 'slide', { name:'Line Height', value:aLegalPad.pageSettings.lineHeight, min:5, max:50, step:1, callback:changeLineHeight } );
+	lineGroup.add( 'color', { name:'Line Colour', ctype:'html', value:aLegalPad.getLineColourAsArray(), callback:changeLineColour } );
+	lineGroup.add( 'empty', { h:10 } );
 
 	// grid group
-	let gridGroup = gui.add( 'group', { name:'Other', h:30, color:'#fff' })
-	gridGroup.add( 'slide', { name:'Grid Size', value:page.gridSize, min:2, max:20, step:1, callback:ChangeGridSize } );
-	gridGroup.add( 'slide', { name:'Grid Density,', value:page.gridDensity, min:1, max:1000, step:1, callback:ChangeGridDensity } );
-	gridGroup.add( 'empty', { h:10 })
+	let gridGroup = gui.add( 'group', { name:'Other', h:30, color:'#fff' } );
+	gridGroup.add( 'slide', { name:'Grid Size', value:aLegalPad.pageSettings.gridSize, min:2, max:20, step:1, callback:changeGridSize } );
+	gridGroup.add( 'slide', { name:'Grid Density,', value:aLegalPad.pageSettings.gridDensity, min:1, max:1000, step:1, callback:changeGridDensity } );
+	gridGroup.add( 'empty', { h:10 } );
 
-	gui.add( 'string', { name:'Seed', value:page.seed, callback:ChangeSeed } );
+	gui.add( 'string', { name:'Seed', value:aLegalPad.seed, callback:changeSeed } );
 
-	gui.add( 'empty', { h:10 })
-	gui.add( 'button', { value: 'Redraw' }).onChange( callbackNewPage )
-	gui.add( 'button', { value: 'Download Page' }).onChange( callbackSave )
+	gui.add( 'empty', { h:10 } );
+	gui.add( 'button', { value: 'Redraw' } ).onChange( callbackNewPage );
+	gui.add( 'button', { value: 'Download Page' } ).onChange( callbackSave );
 
-}
-
-const ChangePaperSize = function( selectedSize ) {
-	page.SetPaperSize( selectedSize );
-	page.NewPage();
-}
-const ChangeLayout = function( selectedLayout ) {
-	page.SetLayout( selectedLayout );
-	page.NewPage();
-}
-const ChangeScale = function( newValue ) {
-	page.ratio = newValue;
-	page.NewPage();
 }
 
-const ChangePaperColour = function( newValue ) {
-	page.backgroundColour = newValue;
-	page.DrawPage();
+const changePaperSize = function( selectedSize ) {
+	aLegalPad.setPaperSize( selectedSize );
+}
+const changeLayout = function( selectedLayout ) {
+	aLegalPad.setLayout( selectedLayout );
+}
+const changeScale = function( newScale ) {
+	aLegalPad.setRatio( newScale );
 }
 
-const ChangeTopMargin = function( newValue ) {
-	page.SetTopMargin( newValue );
-	page.NewPage();
+const changePaperColour = function( newValue ) {
+	aLegalPad.setPageColour( newValue );
 }
 
-const ChangeLineHeight = function( newValue ) {
-	page.SetLineHeight( newValue );
-	page.NewPage();
-}
-const ChangeLineWeight = function( newValue ) {
-	page.lineWeight = newValue;
-	page.DrawPage();
-}
-const ChangeLineColour = function( newValue ) {
-	page.lineColour = newValue;
-	page.DrawPage();
-}
-const ChangeLeftMargin = function( newValue ) {
-	page.SetLeftMargin( newValue );
-	page.NewPage();
-}
-const ChangeMarginColour = function( newValue ) {
-	page.SetMarginColour( newValue );
-	page.DrawPage();
-}
-const ChangeMarginWeight = function( newValue ) {
-	page.marginWeight = newValue;
-	page.DrawPage();
+const changeTopMargin = function( newValue ) {
+	aLegalPad.setTopMargin( newValue );
 }
 
-const ChangeGridSize = function( newValue ) {
-	page.SetGridSize( newValue );
-	// page.gridSize = newValue;
-	page.NewPage();
+const changeLineHeight = function( newValue ) {
+	aLegalPad.setLineHeight( newValue );
 }
-const ChangeGridDensity = function( newValue ) {
-	page.gridDensity = newValue;
-	page.NewPage();
+const changeLineWeight = function( newValue ) {
+	aLegalPad.setLineWeight( newValue );
+}
+const changeLineColour = function( newValue ) {
+	aLegalPad.setLineColour( newValue );
+}
+const changeLeftMargin = function( newValue ) {
+	aLegalPad.setLeftMargin( newValue );
+}
+const changeMarginColour = function( newValue ) {
+	aLegalPad.setMarginColour( newValue );
+}
+const changeMarginWeight = function( newValue ) {
+	aLegalPad.setMarginWeight( newValue );
+}
+
+const changeGridSize = function( newValue ) {
+	aLegalPad.setGridSize( newValue );
+}
+const changeGridDensity = function( newValue ) {
+	aLegalPad.setGridDensity( newValue );
 }
 
 const callbackSave = function( name ){
-	page.SaveLegalPage();
+	aLegalPad.saveLegalPage();
 }
 const callbackNewPage = function( name ) {
-	page.NewRandomSeed()
-	page.NewPage();
+	aLegalPad.newRandomSeed();
 }
 
-const ChangeSeed = function( newValue ) {
-	page.seed = newValue;
-	page.NewPage();
+const changeSeed = function( newValue ) {
+	aLegalPad.seed = newValue;
 }

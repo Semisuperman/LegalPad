@@ -1,17 +1,19 @@
-let page ;
+//let page ;
+let aLegalPad ;
 
 function setup() {
 
-	page = new LegalPad()
+	aLegalPad = new LegalPad();
+	// page = new LegalPage()
 
 	noLoop();
 
 	setupGui()
 
-	let myCanvas = createCanvas( page.GetPageWidth(), page.GetPageHeight() );
+	let myCanvas = createCanvas( aLegalPad.getPageWidth(), aLegalPad.getPageHeight() );
 	myCanvas.parent( 'myContainer' );
 	
-	page.NewPage();
+	aLegalPad.newLegalPad();
 }
 
 function mulberry32(seed) {
