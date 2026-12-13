@@ -162,7 +162,7 @@ class LegalPage {
 		if (i >= this.gridsDown-2) {
 			//console.log( message, " can't add on the bottom row" );
 			changed = false;
-		} else if (j >= this.gridsAcross-2) {
+		} else if (j >= this.gridsAcross) {
 			//console.log( message, " can't add on the right column" );
 			changed = false;
 		} else if (this.points[i][j].bottomRight != 0) {
@@ -194,7 +194,7 @@ class LegalPage {
 		if (j <= 0) {
 			// console.log( message, " can't add on the left column" );
 			changed = false;
-		} else if (i >= this.gridsDown-1) {
+		} else if (i >= this.gridsDown) {
 			// console.log( message, " can't add on the bottom row" );
 			changed = false;
 		} else if (this.points[i][j].bottomLeft != 0) {
@@ -329,50 +329,46 @@ class LegalPage {
 					strokeWeight( (this.settings.lineWeight * 3) * r );
 
 					let removeLeft = false;
-					let x1 = x - (width/2) + hlw;
-					let x2 = x - (width/2) + lineHeight - hlw;
 					// if a circle is by itself horizontal lines
 					if (c == 1 && (point.topLeft == 1 || point.bottomLeft == 1)) {
 						removeLeft = true;
-					}
-
-					if (c <= point.topLeft) {
+					} else if (c <= point.topLeft) {
 						if (c <= point.bottomLeft) {
 							removeLeft = true;
 						}
 
-						// if the previous point has arcs bottomLeft that matches the remove the line
+						// if the previous point has arcs bottomLeft that matches remove the line
 						let prevInvers = this.settings.gridSize - this.points[i][j-1].bottomRight;
-						if( prevInvers < c ) {
+						if( prevInvers <= c ) {
 							removeLeft = true;
 						}
 					}
 					if (removeLeft) {
+						let x1 = x - (width/2) + hlw;
+						let x2 = x - (width/2) + lineHeight - hlw;
 						line(x1 * r, y * r, x2 * r, y * r);
 					}
 
 					let removeRight = false;
-					x1 = x + (width/2) + hlw;
-					x2 = x + (width/2) + lineHeight - hlw;
 					// if a circle is by itself horizontal lines
 					if (c == 1 && (point.topRight == 1 || point.bottomRight == 1)) {
 						removeRight = true;
-					}
-
-					if (c <= point.topRight) {
+					} else if (c <= point.topRight) {
 
 						if (c <= point.bottomRight) {
 							removeRight = true;
 						}
 
-						// if the next point has a circle that matches the remove the line
+						// if the next point has a circle that matches remove the line
 						let nextInvers = this.settings.gridSize - this.points[i][j+1].bottomLeft;
-						if(nextInvers < c) {
+						if(nextInvers <= c) {
 							removeRight = true;
 						}
 					}
 
 					if (removeRight) {
+						let x1 = x + (width/2) + hlw;
+						let x2 = x + (width/2) + lineHeight - hlw;
 						line( x1 * r, y * r, x2 * r, y * r );
 					}
 				}
