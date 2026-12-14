@@ -35,10 +35,6 @@ class LegalPage {
 		this.randomisePoints();
 	}
 
-	getLineHeight() { 
-		return ( this.settings.lineHeight * this.settings.ratio );
-	}
-
 	randomisePoints() {
 
 		// reset the points array
@@ -246,7 +242,7 @@ class LegalPage {
 		// circle lines
 		this.drawPointsPass3( xOffset, yOffset, r );
 
-		// this.DrawWaterMarks();
+		this.drawWaterMark( xOffset, yOffset, r );
 
 	}
 
@@ -414,44 +410,22 @@ class LegalPage {
 		}
 	}
 
-	drawWaterMarks () {
+	drawWaterMark( xOffset, yOffset, r ) {
 
-		let left = GetPageLeft( p );
-		let right = left + this.GetPageDrawWidth();
-		let top = GetPageTop( p );
-		let bottom = top + this.GetPageDrawHeight();
+		push();
 
-		for ( let i = 0; i < this.points.length; i++ ) {
-			for ( let j = 0; j < this.points[i].length; j++ ) {
-				// if ( (i+j) % this.gridSize-1 != 1 ) { continue; }
+		translate( (xOffset + (this.settings.leftMargin*0.5) ) * r, (yOffset + this.settings.pageHeight - this.settings.lineHeight) * r );
+		textAlign( LEFT, CENTER );
+		rotate( -HALF_PI );
 
-				let point = this.points[i][j];
+		textSize(this.settings.leftMargin * r * 0.5);
+		fill( this.settings.backgroundColour );
+		stroke( this.settings.lineColour );
+		strokeWeight( this.settings.lineWeight * r * 2 );
 
-				let x = this.GetGridLocationX( point.gridX );
-				let y = this.GetGridLocationY( point.gridY );
+		text( '@semisuperman', 0, 0 );
 
-				if (this.DEBUG) {
-					push();
+		pop();
 
-					textSize(30);
-					fill( this.backgroundColour );
-					stroke( this.watermarkColour );
-					strokeWeight(1);
-
-					textAlign( CENTER, CENTER );
-					translate( x, y );
-					rotate( radians(-45) );
-					text( '@semisuperman', 0, 0 );
-
-					pop();
-				}
-			}
-		}
 	}
-
-	saveLegalPage() {
-		let filename = `legalpad_${page.seed}_${(new Date()).toISOString()}.jpg`;
-		saveCanvas(filename);
-	}
-
 }
